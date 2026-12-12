@@ -1,0 +1,11 @@
+{
+  "name": "spotcheck-scc-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@solana/web3.js": "3.2.1",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5fc">
+  <meta name="description" content="PactVM puts signed mandates, a shared funding decision and escrow for a £200m data centre on Solana.">
+  <title>PactVM · Project Hertfordshire</title>
+  <script src="./pactvm-theme.js"></script>
+  <link rel="stylesheet" href="./datacentre.css">
+  <script type="module" src="./datacentre.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#project"><span class="logomark" aria-hidden="true">◈</span> PactVM</a>
+    <span class="header-meta">ComputeWorks <span> / </span> Track 3</span>
+    <nav class="view-nav" aria-label="Demo sections">
+      <a href="#project" aria-current="page">Project</a>
+      <a href="#rules">Rules</a>
+      <a href="#negotiation">Negotiation</a>
+      <a href="#verification">Verification</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button">
+      <span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap walkthrough">
+  <section class="view view-project" id="project" aria-labelledby="project-title">
+    <div class="hero">
+      <canvas aria-hidden="true" id="campus"></canvas>
+      <div class="hero-body">
+        <div class="hero-location"><i></i> Hertfordshire, United Kingdom</div>
+        <h1 id="project-title" tabindex="-1">Three organisations.<br>One £200m decision.</h1>
+        <p>A UK developer, a Japanese telecom group and a Singaporean operator want to build a data centre together. Each wants the others’ commitments checked before its own money can move.</p>
+      </div>
+      <div class="hero-metrics">
+        <div><strong>20 MW</strong><span>IT capacity</span></div>
+        <div><strong>30 MW</strong><span>Firm grid capacity</span></div>
+        <div><strong>Jun 2029</strong><span>Grid commitment</span></div>
+      </div>
+    </div>
+    <div class="problem">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>Who gets to decide the deal is ready?</h2>
+        <p>The consortium needs one funding decision that all three companies can verify and that none can change on its own. Their agent can negotiate. Their money needs a rule it cannot override.</p>
+      </div>
+      <div class="problem-parties" aria-label="Consortium organisations">
+        <div><span class="country uk" aria-hidden="true">UK</span><div><strong>United Kingdom</strong><span>Site and grid connection</span></div></div>
+        <div><span class="country japan" aria-hidden="true">JP</span><div><strong>Japan</strong><span>Anchor investment</span></div></div>
+        <div><span class="country singapore" aria-hidden="true">SG</span><div><strong>Singapore</strong><span>Capital and capacity demand</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="rules" aria-labelledby="rules-title" hidden>
+    <div class="architecture panel">
+      <canvas aria-hidden="true" id="network"></canvas>
+      <div class="network-labels" aria-label="Three organisations pass signed terms to the Solana VM, which controls escrow">
+        <span>Organisations</span><b>Solana VM</b><span>Project escrow</span>
+      </div>
+      <div class="architecture-copy">
+        <p class="eyebrow">An execution engine for autonomous organisations</p>
+        <h1 id="rules-title" tabindex="-1">Signed terms.<br>Executable obligations.</h1>
+        <p>Each organisation sets its own mandate. Agents propose a deal. PactVM checks the signed evidence on Solana and locks all three contributions into escrow in one transaction. A rejection gives the agent a reason to renegotiate.</p>
+        <div class="state-model" aria-label="PactVM execution process">
+          <span>Mandates</span><b aria-hidden="true">→</b><span>Proposal</span><b aria-hidden="true">→</b><span>Reject or fund</span>
+        </div>
+      </div>
+    </div>
+    <section class="panel partners" aria-labelledby="partners-title">
+      <div class="panel-title"><h2 id="partners-title">Partner mandates</h2><span class="subtle">3 independent signers</span></div>
+      <div class="partner-grid">
+        <article class="partner">
+          <div class="partner-head"><span class="country japan" aria-hidden="true">JP</span><div><h3>Japan</h3><span>Telecom group</span></div><div class="cap"><strong>£80m</strong><span>Cap</span></div></div>
+          <p>UK and Singapore must each contribute at least £50m.</p>
+        </article>
+        <article class="partner">
+          <div class="partner-head"><span class="country uk" aria-hidden="true">UK</span><div><h3>United Kingdom</h3><span>Site developer</span></div><div class="cap"><strong>£75m</strong><span>Cap</span></div></div>
+          <p>Require 30 MW of signed firm grid capacity by 30 June 2029.</p>
+        </article>
+        <article class="partner">
+          <div class="partner-head"><span class="country singapore" aria-hidden="true">SG</span><div><h3>Singapore</h3><span>Data centre operator</span></div><div class="cap"><strong>£50m</strong><span>Cap</span></div></div>
+          <p>Require a signed reservation for 6 MW of IT capacity for at least 10 years.</p>
+        </article>
+      </div>
+    </section>
+    <p class="view-note">Each organisation can delegate to its own agent. This run uses one coordinator and separate demo signers for the organisations, contractor, grid operator and project company.</p>
+  </section>
+
+  <section class="view" id="negotiation" aria-labelledby="negotiation-title" hidden>
+    <div class="view-heading">
+      <div><p class="eyebrow">Project Hertfordshire</p><h1 id="negotiation-title" tabindex="-1">Can the deal close?</h1></div>
+      <p>See what happens when PactVM submits a split that breaks a funding rule, then submits the same valid split with two different signers.</p>
+    </div>
+    <div class="negotiation-controls" aria-label="Negotiation controls">
+      <div class="actions">
+        <button type="button" id="run" class="primary" disabled>Submit first deal <span aria-hidden="true">→</span></button>
+        <button type="button" id="auto-run" class="secondary" disabled>Run full sequence</button>
+        <button type="button" id="reset" class="text-button" hidden>Start over</button>
+        <label id="mode-label" hidden>Negotiator
+          <select id="mode"><option value="planner">Deterministic planner</option><option value="ai">Live AI</option></select>
+        </label>
+      </div>
+      <p id="status" class="run-status" role="status"></p>
+      <p id="error" class="run-status error" role="alert" hidden></p>
+    </div>
+    <div class="dashboard">
+      <section class="panel proposals" aria-labelledby="proposals-title">
+        <div class="panel-title"><h2 id="proposals-title">Deal proposals</h2><span class="subtle">£200m fixed-price bid</span></div>
+        <aside class="agent-advice" id="agent-advice" aria-label="Negotiator’s revised proposal" hidden>
+          <strong id="agent-credit"></strong><span id="agent-shift"></span><p id="agent-reason"></p>
+        </aside>
+        <div class="proposals-grid" id="deal-grid">
+          <article class="proposal" id="first-card" data-deal="initial">
+            <div class="proposal-head"><h3>Initial proposal</h3><span class="pill" id="first-state">Ready</span></div>
+            <dl class="split"><div><dt>Japan</dt><dd>£80m</dd></div><div><dt>UK</dt><dd>£75m</dd></div><div><dt>Singapore</dt><dd>£45m</dd></div></dl>
+            <p class="deal-signer">Project harness key</p>
+            <p id="first-note">Singapore’s share tests Japan’s £50m minimum.</p>
+            <button type="button" class="text-button" id="first-log" hidden>Inspect first transaction ↗</button>
+          </article>
+          <article class="proposal" id="signer-card" data-deal="unauthorized">
+            <div class="proposal-head"><h3>Right deal, wrong signer</h3><span class="pill" id="signer-state">Pending</span></div>
+            <dl class="split"><div><dt>Japan</dt><dd id="unauth-jp">—</dd></div><div><dt>UK</dt><dd id="unauth-uk">—</dd></div><div><dt>Singapore</dt><dd id="unauth-sg">—</dd></div></dl>
+            <p class="deal-signer">Unapproved local test key</p>
+            <p id="signer-note">Test the revised split with an unapproved demo key.</p>
+            <button type="button" class="text-button" id="signer-log" hidden>Inspect signer rejection ↗</button>
+          </article>
+          <article class="proposal" id="second-card" data-deal="funded">
+            <div class="proposal-head"><h3>Revised proposal</h3><span class="pill" id="second-state">Pending</span></div>
+            <dl class="split"><div><dt>Japan</dt><dd id="rev-jp">—</dd></div><div><dt>UK</dt><dd id="rev-uk">—</dd></div><div><dt>Singapore</dt><dd id="rev-sg">—</dd></div></dl>
+            <p class="deal-signer">Project harness key</p>
+            <p id="second-note">The agent revises the split after the first decision.</p>
+            <button type="button" class="text-button" id="second-log" hidden>Inspect funding transaction ↗</button>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="settlement-dashboard">
+      <section class="panel settlement" id="settlement" data-phase="ready" aria-labelledby="settlement-title">
+        <div class="panel-title"><h2 id="settlement-title">Settlement path</h2><span class="subtle">Local Solana VM</span></div>
+        <div class="settlement-visual">
+          <canvas aria-hidden="true" id="settlement-network"></canvas>
+          <span class="visual-state" id="visual-state">Awaiting signed terms</span>
+        </div>
+        <div class="flow">
+          <button class="flow-node" type="button" data-flow="mandates" aria-pressed="true">
+            <span class="flow-icon partners-icon" aria-hidden="true">● ● ●</span>
+            <strong>Partner signatures</strong><small id="flow-mandates">Awaiting signed terms</small>
+          </button>
+          <span class="flow-wire upstream" aria-hidden="true"><i></i></span>
+          <button class="flow-node gate" type="button" data-flow="gate" aria-pressed="false">
+            <span class="flow-icon gate-icon" aria-hidden="true">≋</span>
+            <strong>Solana program</strong><small id="flow-gate">Checks each proposal</small>
+          </button>
+          <span class="flow-wire downstream" aria-hidden="true"><i></i></span>
+          <button class="flow-node" type="button" data-flow="escrow" aria-pressed="false">
+            <span class="flow-icon escrow-icon" aria-hidden="true">◈</span>
+            <strong>Job escrow</strong><small id="flow-escrow">£0m committed</small>
+          </button>
+        </div>
+        <div id="flow-detail" class="flow-detail" aria-live="polite"></div>
+      </section>
+      <section class="panel escrow" aria-labelledby="escrow-title">
+        <div class="panel-title"><h2 id="escrow-title">Construction escrow</h2><span class="pill" id="escrow-state"><i></i> Awaiting deal</span></div>
+        <p class="escrow-value"><strong id="escrow-value">£0m</strong><span> / £200m</span></p>
+        <div class="escrow-bar" id="escrow-bar" role="group" aria-label="£0m of £200m allocated"></div>
+        <p class="escrow-caption" id="escrow-caption">Contributions lock together once every signed condition is met.</p>
+        <table class="escrow-balances" aria-label="Escrow before and after the latest transaction">
+          <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Refundable deposits</th><td id="refundable-before">—</td><td id="refundable-after">—</td></tr>
+            <tr><th scope="row">Committed to project</th><td id="committed-before">—</td><td id="committed-after">—</td></tr>
+            <tr><th scope="row">Returned to UK</th><td id="refund-before">—</td><td id="refund-after">—</td></tr>
+          </tbody>
+        </table>
+        <p class="release-note">Contractor payment requires a later unanimous release.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="verification" aria-labelledby="verification-title" hidden>
+    <div class="view-heading">
+      <div><p class="eyebrow">Solana execution</p><h1 id="verification-title" tabindex="-1">Verify the decision.</h1></div>
+      <p>The program controls escrow on Solana. The parties can verify the signed terms and the transaction that locks their contributions. They never need to appoint one partner to hold everyone’s funds.</p>
+    </div>
+    <div class="verification-grid">
+      <section class="panel current-evidence" aria-labelledby="attempts-title">
+        <div class="panel-title"><h2 id="attempts-title">This run’s Solana receipts</h2><span class="subtle">Local Solana VM</span></div>
+        <div id="live-evidence" aria-live="polite"></div>
+      </section>
+      <section class="panel proof" id="proof" aria-labelledby="proof-title">
+        <div class="panel-title"><h2 id="proof-title">Check this run</h2><span class="subtle">Track 3</span></div>
+        <div class="checks">
+          <div><strong>Solana execution</strong><span id="runtime-proof">Local Solana VM · Awaiting run</span></div>
+          <div><strong>Confidential Compute</strong><span id="scc-proof">Hardware signer enrollment pending</span></div>
+        </div>
+        <div class="proof-actions">
+          <button type="button" id="verify" class="secondary" disabled>Replay and verify</button>
+          <button type="button" id="check-signer" class="secondary" disabled>Check signer on devnet</button>
+          <button type="button" id="download" class="text-button" disabled>Download evidence ↓</button>
+          <span id="verdict" class="run-status" role="status"></span>
+        </div>
+        <p id="signer-detail" class="run-status" role="status" hidden></p>
+        <a href="#negotiation" class="text-button proof-back" id="proof-back">Run the negotiation ↗</a>
+        <details class="devnet-import">
+          <summary>Verify a public devnet run</summary>
+          <p class="run-status">Public proof covers the funding-rule rejection and funding. The unapproved-key test runs locally.</p>
+          <form id="devnet-form">
+            <label>Devnet evidence <input name="evidence" type="file" accept=".json,application/json" required></label>
+            <label>Independently approved workload measurement
+              <input name="measurement" type="text" minlength="96" maxlength="96" pattern="[a-fA-F0-9]{96}" required>
+            </label>
+            <button type="submit" class="secondary">Check on Solana devnet</button>
+          </form>
+          <p id="devnet-result" class="run-status" role="status"></p>
+        </details>
+      </section>
+    </div>
+    <details class="execution-example">
+      <summary>Example VM capture</summary>
+      <figure class="execution-shot">
+        <button id="open-trace" type="button" aria-label="Enlarge the example Solana VM capture">
+          <img src="./pactvm-solana-trace-light.png" data-dark-src="./pactvm-solana-trace.png" alt="Example output of a local run showing both rejections and £200m committed to escrow." width="1010" height="798">
+        </button>
+        <figcaption>Separate example captured in the local Solana VM with demo signing keys. Select to enlarge.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <nav class="view-pager" aria-label="Walkthrough navigation">
+    <a class="secondary" id="previous-view" href="#project" hidden>← Back</a>
+    <span id="view-position" aria-live="polite">01 / 04</span>
+    <a class="primary" id="next-view" href="#rules">Inspect the rules <span aria-hidden="true">→</span></a>
+  </nav>
+  <footer><span>Fictional project · Simulated sterling amounts</span><span>PactVM · ComputeWorks</span></footer>
+</main>
+
+<dialog id="receipt" aria-labelledby="receipt-title">
+  <div class="panel-title"><h2 id="receipt-title">Solana transaction</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+  <dl class="receipt-data"><div><dt>Transaction signature</dt><dd><code id="receipt-signature"></code></dd></div>
+  <div><dt>Harness signer</dt><dd><code id="receipt-signer"></code></dd></div>
+  <div><dt>Outcome</dt><dd id="receipt-outcome"></dd></div>
+  <div><dt>Escrow committed</dt><dd id="receipt-escrow"></dd></div></dl>
+  <pre id="receipt-logs"></pre>
+</dialog>
+<dialog id="trace" aria-labelledby="trace-title">
+  <div class="panel-title"><h2 id="trace-title">Captured Solana VM output</h2><form method="dialog"><button class="secondary">Close</button></form></div>
+  <img src="./pactvm-solana-trace-light.png" data-dark-src="./pactvm-solana-trace.png" alt="Captured local Solana VM output showing both rejections and the funded escrow." width="1010" height="798">
+</dialog>
+</body>
+</html>

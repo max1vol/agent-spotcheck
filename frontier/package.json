@@ -1,0 +1,12 @@
+{
+  "name": "spotcheck-frontier",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@ljoukov/llm": "17.2.0",
+    "zod": "4.6.7"
+  }
+}

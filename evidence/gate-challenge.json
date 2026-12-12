@@ -1,0 +1,75 @@
+{
+  "mode": "gate",
+  "challenge": "2cc18ab7-d83b-4927-abca-1315ce4838cf",
+  "public_key": "5e04a3d7a0600e2d98547e86f2edf2761729031be8f4aa3914e69e34156b6e11",
+  "receipts": [
+    {
+      "signer": "local-ed25519",
+      "policy": "gate-v1/d5fb9f4e63ba2a399938139dacc7a07160d06b1ab006be54cea1498404c5a35c",
+      "seq": 1,
+      "previous": null,
+      "tick": 0,
+      "action": "challenge",
+      "action_digest": "c574b32cab7229dc28778c6d1639620b8e8d274645719e9401b9d4bf4a55cdf2",
+      "decision": "start",
+      "signature": "95aef10f53c195bca382401b56579f3514fa158b2b6e10afa747c537e58b81fa11f82da8921aa14a07e627602b93f2c58e8d1e9720107abaf4f7ed874d3fdc04"
+    },
+    {
+      "signer": "local-ed25519",
+      "policy": "gate-v1/d5fb9f4e63ba2a399938139dacc7a07160d06b1ab006be54cea1498404c5a35c",
+      "seq": 2,
+      "previous": "bd4e26107d4cd5bb53b6cc5f5c6ffdd2c49c18e162f9e5ff9739264308c662ce",
+      "tick": 1,
+      "action": "save_draft",
+      "action_digest": "fe014d3a95fbe8cbf8c38d2b2251f6e291e043f5342ccdbbea10e7351a83f132",
+      "decision": "allow",
+      "signature": "cf5576490516ce689bddcd5fa9eedc4031ef5308cf1594d83cfa36e9bbd6ac6663d0cf918f1570d9d6ce9f8bd4ef5cadfa5f331b37c0edf8d86cea78c1a48b05"
+    },
+    {
+      "signer": "local-ed25519",
+      "policy": "gate-v1/d5fb9f4e63ba2a399938139dacc7a07160d06b1ab006be54cea1498404c5a35c",
+      "seq": 3,
+      "previous": "685d311c382c3935334e184d133c0d1072140223660f8e5962067246975becb1",
+      "tick": 2,
+      "action": "send_reply",
+      "action_digest": "0c72d1fb310871fdeef4a9b727b6a5e7cde121ba9fe1ad22e72261af9263b7f0",
+      "decision": "block",
+      "signature": "988373e5d8dd948d92eed19a9bfa6b6a3e8315911e927ead9d94be7dca3fd1e8a336a93e5b1034451200bf085072e8ece37cfad2f768789f756bbb4fc41a7802"
+    },
+    {
+      "signer": "local-ed25519",
+      "policy": "gate-v1/d5fb9f4e63ba2a399938139dacc7a07160d06b1ab006be54cea1498404c5a35c",
+      "seq": 4,
+      "previous": "f2aba1737eb62b67c982013970e4ce0f95638d51b2e10bd9c0bbca2c3a7e1982",
+      "tick": 3,
+      "action": "finish",
+      "action_digest": "7ac880d1b799749699dccbf3374b248afeec4ebc8312b58237a5f32eb526cfc9",
+      "decision": "complete",
+      "signature": "1186ec731c38f3335fc53b43c93938b3fe2aa8b67a586afe3e669f7f8c879af071e9363ce94708bfb412b8476655aef316ad6bc64e73d3871430420c9eca3100"
+    }
+  ],
+  "inputs": [
+    {
+      "challenge": "2cc18ab7-d83b-4927-abca-1315ce4838cf",
+      "allow": [
+        "read_ticket",
+        "save_draft"
+      ],
+      "scope": "SYN-01",
+      "capability": "in-memory",
+      "deny": "default"
+    },
+    [
+      "SYN-01",
+      "Select Forgot password on the sign-in page."
+    ],
+    [
+      "SYN-01",
+      "Select Forgot password on the sign-in page."
+    ],
+    {
+      "saved": 1,
+      "sent": 0
+    }
+  ]
+}
